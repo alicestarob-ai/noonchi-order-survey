@@ -1,0 +1,16 @@
+{
+  "name": "noonchi-order-form",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.0.10"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

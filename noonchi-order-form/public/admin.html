@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noonchi Orders</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .admin-head{display:flex;justify-content:space-between;gap:20px;align-items:end;padding:60px 0 32px}
+    .admin-head h1{font-size:clamp(2.5rem,7vw,5rem);color:var(--ink)}
+    .admin-actions{display:flex;gap:10px}.admin-actions a{display:inline-block;text-decoration:none;background:var(--ink);color:white;padding:13px 17px;border-radius:12px;font-weight:750;font-size:.82rem}
+    .order-card{background:rgba(255,253,249,.7);border:1px solid rgba(127,45,8,.16);border-radius:20px;padding:28px;margin-bottom:20px}
+    .order-top{display:flex;justify-content:space-between;gap:20px}.order-top h2{font-size:1.5rem}.order-top time{font-size:.8rem;color:var(--muted)}
+    .customer{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.customer div{display:grid;gap:4px}.customer small{text-transform:uppercase;letter-spacing:.07em}.customer a{color:var(--ink)}
+    .items{width:100%;border-collapse:collapse}.items th,.items td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:.84rem}.items th{text-transform:uppercase;font-size:.68rem}
+    .items th:last-child,.items td:last-child{text-align:right}.order-total{text-align:right;font-weight:800;margin:15px 0 0}
+    .admin-empty{text-align:center;padding:80px 20px;color:var(--muted)}
+    @media(max-width:700px){.admin-head{align-items:flex-start;flex-direction:column}.customer{grid-template-columns:1fr 1fr}.items th:nth-child(2),.items td:nth-child(2){display:none}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="admin-head">
+      <div><p class="eyebrow">Private dashboard</p><h1>Orders</h1></div>
+      <div class="admin-actions"><a href="/">View form</a><a href="/api/orders.csv">Download CSV</a></div>
+    </div>
+    <div id="orders"><p class="admin-empty">Loading orders…</p></div>
+  </main>
+  <script>
+    const root = document.querySelector("#orders");
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+    fetch("/api/orders").then(r => r.json()).then(orders => {
+      if (!orders.length) { root.innerHTML = '<p class="admin-empty">No orders yet. New submissions will appear here.</p>'; return; }
+      root.innerHTML = orders.map(order => {
+        const units = order.items.reduce((n,i) => n + i.quantity, 0);
+        const total = order.items.reduce((n,i) => n + i.quantity * Number(i.prepayment), 0);
+        return `<article class="order-card">
+          <div class="order-top"><div><p class="eyebrow">#${esc(order.id.slice(0,8).toUpperCase())}</p><h2>${esc(order.shop_name)}</h2></div><time>${new Date(order.created_at).toLocaleString()}</time></div>
+          <div class="customer">
+            <div><small>Contact</small><span>${esc(order.customer_name)}, ${esc(order.position)}</span></div>
+            <div><small>Country</small><span>${esc(order.country)}</span></div>
+            <div><small>Phone</small><a href="tel:${esc(order.phone)}">${esc(order.phone)}</a></div>
+            <div><small>Email</small><a href="mailto:${esc(order.email)}">${esc(order.email)}</a></div>
+            <div><small>Delivery month</small><span>${esc(order.delivery_month)}</span></div>
+          </div>
+          <table class="items"><thead><tr><th>Position</th><th>Description</th><th>Prepayment</th><th>Qty</th></tr></thead><tbody>
+            ${order.items.map(i => `<tr><td>${esc(i.name)}</td><td>${esc(i.description)}</td><td>€${Number(i.prepayment).toFixed(2)}</td><td>${i.quantity}</td></tr>`).join("")}
+          </tbody></table>
+          <p class="order-total">${units} items · Prepayment total €${total.toFixed(2)}</p>
+        </article>`;
+      }).join("");
+    }).catch(() => root.innerHTML = '<p class="admin-empty">Could not load orders.</p>');
+  </script>
+</body>
+</html>

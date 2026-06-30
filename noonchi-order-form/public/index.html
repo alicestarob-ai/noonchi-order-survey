@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Noonchi wholesale order form">
+  <title>Noonchi Order List</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <p class="eyebrow">Wholesale order form</p>
+      <h1 aria-label="NOONCHI ORDER LIST">
+        <span>N</span><span>O</span><span>O</span><span>N</span><span>C</span><span>H</span><span>I</span>
+        <em>ORDER LIST</em>
+      </h1>
+      <p class="intro">Tell us about your shop and select the pieces you would like to order.</p>
+    </div>
+  </header>
+
+  <main class="shell">
+    <form id="order-form">
+      <section class="card details">
+        <div class="section-heading">
+          <span>01</span>
+          <div>
+            <h2>Your information</h2>
+            <p>All fields are required.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label>Shop name<input name="shopName" autocomplete="organization" required></label>
+          <label>Country<input name="country" autocomplete="country-name" required></label>
+          <label>Your name<input name="customerName" autocomplete="name" required></label>
+          <label>Your position<input name="position" autocomplete="organization-title" required></label>
+          <label>Phone number for delivery<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label class="wide">Preferred delivery month
+            <input name="deliveryMonth" type="month" required>
+            <small>Earliest delivery is 4 weeks after confirmation.</small>
+          </label>
+        </div>
+      </section>
+
+      <section class="products-section">
+        <div class="section-heading">
+          <span>02</span>
+          <div>
+            <h2>Build your order</h2>
+            <p>Enter a quantity for every position you would like to purchase.</p>
+          </div>
+        </div>
+        <div class="tools">
+          <label class="search"><span class="sr-only">Search products</span><input id="search" type="search" placeholder="Search positions…" autocomplete="off"></label>
+          <label class="toggle"><input id="selected-only" type="checkbox"> Show selected only</label>
+          <p id="selection-count" aria-live="polite">0 positions selected</p>
+        </div>
+        <div class="legend"><span class="bestseller-dot">B</span> bestseller <span>*** biodegradable Bioglitter™</span></div>
+        <div class="product-table" role="table" aria-label="Available products">
+          <div class="product-head" role="row">
+            <span>Position</span><span>Description</span><span>Catalogue<br>page</span><span>RRP €</span><span>Prepayment<br>price €</span><span>Quantity</span>
+          </div>
+          <div id="products"></div>
+        </div>
+        <p id="empty-search" class="empty" hidden>No positions match your search.</p>
+      </section>
+
+      <div class="submit-bar">
+        <div><strong id="summary-count">0 items</strong><span id="summary-total">Prepayment total €0.00</span></div>
+        <button type="submit">MAKE THE ORDER <span>→</span></button>
+      </div>
+      <p id="form-error" class="form-error" role="alert"></p>
+    </form>
+  </main>
+
+  <dialog id="success">
+    <button class="dialog-close" aria-label="Close">×</button>
+    <div class="success-mark">✓</div>
+    <p class="eyebrow">Order received</p>
+    <h2>Thank you!</h2>
+    <p>Your order has been saved. We will contact you to confirm the details and delivery date.</p>
+    <p class="reference">Order reference: <strong id="order-reference"></strong></p>
+    <button class="secondary dialog-close-button">Close</button>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
